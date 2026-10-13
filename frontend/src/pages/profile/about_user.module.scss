@@ -1,0 +1,157 @@
+@use '../../styles/colors';
+@use '../../styles/dimensions';
+
+.base {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.container {
+  padding: 30px 30px;
+
+  & > *:not(:last-child) {
+    margin-bottom: 25px;
+  }
+}
+
+.header {
+  & > *:not(:last-child) {
+    margin-bottom: 5px;
+  }
+}
+
+.headerAbout {
+  color: colors.$text_secondary;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  & > *:not(:last-child) {
+    margin-bottom: 5px;
+  }
+}
+
+.avatar {
+  display: flex;
+  align-items: flex-start;
+}
+
+.image {
+  margin-right: 10px;
+}
+
+.buttonBase {
+  height: dimensions.$header-height;
+  align-self: center;
+}
+
+.button {
+  height: 100%;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: solid colors.$border_primary 1px;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 150px;
+}
+
+.usernameTitle,
+.emailTitle,
+.passwordTitle {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.usernameInputBase,
+.emailBase,
+.passwordBase {
+  padding: 0;
+}
+
+.usernameInput,
+.emailInput,
+.passwordInput {
+  background-color: transparent;
+  border: 1px solid colors.$border_primary;
+  border-radius: 9999px;
+}
+
+.usernameInput,
+.emailInput,
+.passwordInput,
+.aboutInput {
+  &__invalid {
+    border: 2px solid colors.$error;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+
+  & > *:not(:last-child) {
+    margin-right: 15px;
+  }
+
+  &__visible {
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
+  }
+}
+
+.actionButtonBase {
+  height: dimensions.$header-height;
+}
+
+.actionButton {
+  height: 100%;
+  padding: 0 20px;
+  border-radius: 9999px;
+
+  .footer &__save {
+    background-color: colors.$primary;
+    color: colors.$text_primary;
+  }
+}
+
+.valueWithError {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+
+  & > *:not(:last-child) {
+    margin-right: 15px;
+  }
+}
+
+.error {
+  color: colors.$error;
+  opacity: 0;
+
+  &__visible {
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+
+  & > *:not(:last-child) {
+    margin-bottom: 5px;
+  }
+}
+
+.counter {
+  color: colors.$text_secondary;
+  align-self: flex-end;
+  font-size: 12px;
+}

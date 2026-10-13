@@ -6,6 +6,8 @@ import { Navigate, Route, Routes } from 'react-router'
 import { NotFound } from './pages/not_found/not_found'
 import { Auth } from './pages/auth/auth'
 import { User } from './pages/user/user'
+import { AboutUser } from './pages/profile/about_user'
+import { ProtectedRoute } from './hocs/protected_route'
 
 function App() {
   return (
@@ -22,15 +24,28 @@ function App() {
           }
         />
         <Route path="/auth" element={<Auth />} />
-        <Route
-          path="/user"
-          element={
-            <>
-              <Header />
-              <User />
-            </>
-          }
-        />
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/about"
+            element={
+              <>
+                <Header searchEnabled={false} />
+                <AboutUser />
+              </>
+            }
+          />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/user"
+            element={
+              <>
+                <Header />
+                <User />
+              </>
+            }
+          />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

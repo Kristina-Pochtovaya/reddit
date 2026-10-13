@@ -6,8 +6,14 @@ export type InputProps = {
   name: string
   type?: string
   disabled?: boolean
+  hidden?: boolean
+  maxLength?: number
+  minLength?: number
   placeholder?: string
+  autoComplete?: React.InputHTMLAttributes<HTMLInputElement>['autoComplete']
   onChange?: React.ChangeEventHandler<HTMLInputElement>
+  ref?: React.Ref<HTMLInputElement>
+  accept?: string
   classNames?: {
     base?: string
     input?: string
@@ -18,6 +24,12 @@ export function Input({
   value,
   name,
   type,
+  ref,
+  maxLength,
+  minLength,
+  autoComplete,
+  accept,
+  hidden = false,
   disabled = false,
   placeholder,
   onChange,
@@ -26,6 +38,12 @@ export function Input({
   return (
     <div className={clsx(styles.base, classNames?.base)}>
       <input
+        autoComplete={autoComplete}
+        maxLength={maxLength}
+        minLength={minLength}
+        hidden={hidden}
+        accept={accept}
+        ref={ref}
         value={value}
         onChange={onChange}
         id={name}

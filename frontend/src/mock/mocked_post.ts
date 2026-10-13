@@ -6,7 +6,8 @@ export const posts: Post[] = [
     id: crypto.randomUUID(),
     author: {
       name: 'Kristina',
-      avatar: 'https://cdn.simpleicons.org/reddit/FF4500',
+      avatar:
+        'https://img.icons8.com/?size=100&id=71209&format=png&color=000000',
     },
     createdAt: formatDate('2026-09-03T07:30:00.000Z'),
     editedAt: null,
@@ -20,7 +21,8 @@ export const posts: Post[] = [
     id: crypto.randomUUID(),
     author: {
       name: 'Alex',
-      avatar: 'https://cdn.simpleicons.org/reddit/FF4500',
+      avatar:
+        'https://img.icons8.com/?size=100&id=pP7nonIcASpl&format=png&color=000000',
     },
     createdAt: formatDate('2025-09-02T15:20:00.000Z'),
     editedAt: formatDate('2026-09-02T16:10:00.000Z'),
@@ -34,7 +36,8 @@ export const posts: Post[] = [
     id: crypto.randomUUID(),
     author: {
       name: 'John',
-      avatar: 'https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/reddit.svg',
+      avatar:
+        'https://img.icons8.com/?size=100&id=mpY8vOlN9XkM&format=png&color=000000',
     },
     createdAt: formatDate('2026-09-01T10:15:00.000Z'),
     editedAt: null,
@@ -48,7 +51,8 @@ export const posts: Post[] = [
     id: crypto.randomUUID(),
     author: {
       name: 'emilys',
-      avatar: 'https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/reddit.svg',
+      avatar:
+        'https://img.icons8.com/?size=100&id=gxDo9YXCsacn&format=png&color=000000',
     },
     createdAt: formatDate('2026-08-03T07:50:00.000Z'),
     editedAt: null,

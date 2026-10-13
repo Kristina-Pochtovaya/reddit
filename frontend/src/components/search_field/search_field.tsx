@@ -12,13 +12,14 @@ import { selectAuthed } from '../store/auth_slice'
 import { selectUser } from '../store/user_slice'
 
 export type SearchFieldProps = {
+  enabled?: boolean
   classNames?: {
     base?: string
     container?: string
   }
 }
 
-export function SearchField({ classNames }: SearchFieldProps) {
+export function SearchField({ enabled = true, classNames }: SearchFieldProps) {
   const [, setSearchParams] = useSearchParams()
   // *TO-DO remove  const [searchValue, setSearchValue] = useState('') as searchParams is one source of truth
   // and move value.trim().toLowerCase() to backend
@@ -35,6 +36,10 @@ export function SearchField({ classNames }: SearchFieldProps) {
       })
     }
   }, [searchValue, setSearchParams])
+
+  if (!enabled) {
+    return
+  }
 
   function handleOnChange(event: React.ChangeEvent<HTMLInputElement>) {
     const value = event.target.value

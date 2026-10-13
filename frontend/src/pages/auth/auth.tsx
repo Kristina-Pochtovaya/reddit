@@ -63,7 +63,7 @@ export function Auth() {
 
   const dispatch = useAppDispatch()
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = event.target
 
     setInputvalues((prev) => ({

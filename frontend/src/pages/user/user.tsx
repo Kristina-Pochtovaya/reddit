@@ -9,7 +9,7 @@ import { selectPosts } from '../../components/store/post_slice'
 import { DEFAULT_DELAY, useDebounce } from '../../helpers/debounce'
 import { useEffect } from 'react'
 import { getPosts } from '../../components/store/thunks/posts'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useAppDispatch } from '../../components/store/store'
 import { Button } from '../../components/common/button/button'
 import AddIcon from '@mui/icons-material/Add'
@@ -25,6 +25,7 @@ export type UserProps = {
 export function User({ classNames }: UserProps) {
   const user = useSelector(selectUser)
   const posts = useSelector(selectPosts)
+  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const search = searchParams.get('search') ?? ''
   const dispatch = useAppDispatch()
@@ -46,7 +47,7 @@ export function User({ classNames }: UserProps) {
         </Button>
         <Button
           classNames={{ base: styles.buttonBase, button: styles.button }}
-          onClick={() => console.log('Edit Profile')}
+          onClick={() => navigate('/about')}
         >
           Edit Profile
         </Button>

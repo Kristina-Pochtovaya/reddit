@@ -6,6 +6,7 @@ export type InputProps = {
   name: string
   type?: string
   disabled?: boolean
+  counter?: boolean
   hidden?: boolean
   maxLength?: number
   minLength?: number
@@ -17,6 +18,7 @@ export type InputProps = {
   classNames?: {
     base?: string
     input?: string
+    counter?: string
   }
 }
 
@@ -29,6 +31,7 @@ export function Input({
   minLength,
   autoComplete,
   accept,
+  counter,
   hidden = false,
   disabled = false,
   placeholder,
@@ -53,6 +56,11 @@ export function Input({
         placeholder={placeholder}
         className={clsx(styles.input, classNames?.input)}
       />
+      {counter && maxLength && (
+        <div className={clsx(styles.counter, classNames?.counter)}>
+          {value?.length ?? 0}/{maxLength}
+        </div>
+      )}
     </div>
   )
 }

@@ -4,6 +4,11 @@ export const contentTypes = {
   image: 'image',
 } as const
 
+export const modeTypes = {
+  create: 'create',
+  edit: 'edit',
+}
+
 export type PostContent = {
   type: keyof typeof contentTypes
   data: string

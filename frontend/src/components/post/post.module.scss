@@ -87,4 +87,18 @@
   border-radius: 9999px;
   border: solid colors.$border_primary 1px;
   background-color: transparent;
+
+  &__remove {
+    color: colors.$text_primary;
+    border: solid colors.$delete 1px;
+    background-color: colors.$delete;
+  }
+}
+
+.actions {
+  display: flex;
+
+  & > *:not(:last-child) {
+    margin-right: 5px;
+  }
 }

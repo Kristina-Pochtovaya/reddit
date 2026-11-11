@@ -20,7 +20,8 @@ export const posts: Post[] = [
   {
     id: crypto.randomUUID(),
     author: {
-      name: 'Alex',
+      // name: 'Alex',
+      name: 'emilys',
       avatar:
         'https://img.icons8.com/?size=100&id=pP7nonIcASpl&format=png&color=000000',
     },
@@ -35,7 +36,8 @@ export const posts: Post[] = [
   {
     id: crypto.randomUUID(),
     author: {
-      name: 'John',
+      // name: 'John',
+      name: 'emilys',
       avatar:
         'https://img.icons8.com/?size=100&id=mpY8vOlN9XkM&format=png&color=000000',
     },

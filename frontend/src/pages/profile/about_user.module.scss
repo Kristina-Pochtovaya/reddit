@@ -115,9 +115,11 @@
   padding: 0 20px;
   border-radius: 9999px;
 
-  .footer &__save {
-    background-color: colors.$primary;
-    color: colors.$text_primary;
+  .footer {
+    &__save {
+      background-color: colors.$primary;
+      color: colors.$text_primary;
+    }
   }
 }
 
@@ -154,4 +156,12 @@
   color: colors.$text_secondary;
   align-self: flex-end;
   font-size: 12px;
+}
+
+.aboutInput {
+  padding: 5px;
+
+  &:focus {
+    outline: none;
+  }
 }

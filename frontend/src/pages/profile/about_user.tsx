@@ -36,7 +36,6 @@ export function AboutUser() {
   }, [preview])
 
   function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    console.trace('handleUpload')
     const file = event.target.files?.[0]
 
     if (!file) {
@@ -51,7 +50,6 @@ export function AboutUser() {
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
-    console.trace('handleChange:', event.target.name)
     const { name, value } = event.target
 
     setInputvalues((prev) => ({

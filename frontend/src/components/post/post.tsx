@@ -5,16 +5,26 @@ import { Image } from '../common/image/image'
 import styles from './post.module.scss'
 import { selectUser } from '../store/user_slice'
 import { selectAuthed } from '../store/auth_slice'
+import { useNavigate } from 'react-router'
+import { getPost } from '../store/thunks/posts'
+import { useAppDispatch } from '../store/store'
+import clsx from 'clsx'
+import { DeletePopup } from '../delete_popup/delete_popup'
+import { useState } from 'react'
 
 export function Post({
+  id,
   title,
   author,
   createdAt,
   editedAt,
   content,
 }: PostType) {
+  const [popupVisible, setPopupVisible] = useState(false)
   const user = useSelector(selectUser)
   const auth = useSelector(selectAuthed)
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
 
   return (
     <div className={styles.base}>
@@ -44,14 +54,37 @@ export function Post({
         )}
         {content.type === 'text' && <div>{content.data}</div>}
         {auth && user?.name === author.name && (
-          <Button
-            classNames={{ base: styles.buttonBase, button: styles.button }}
-            onClick={() => console.log('Edit')}
-          >
-            Edit
-          </Button>
+          <div className={styles.actions}>
+            <Button
+              classNames={{ base: styles.buttonBase, button: styles.button }}
+              onClick={() => {
+                dispatch(getPost(id))
+                navigate('/edit')
+              }}
+            >
+              Edit
+            </Button>
+            <Button
+              classNames={{
+                base: styles.buttonBase,
+                button: clsx(styles.button, styles.button__remove),
+              }}
+              onClick={() => {
+                setPopupVisible(true)
+                // dispatch(getPost(id))
+                // navigate('/edit')
+              }}
+            >
+              Delete
+            </Button>
+          </div>
         )}
       </div>
+      <DeletePopup
+        id={id}
+        visible={popupVisible}
+        setVisible={setPopupVisible}
+      />
     </div>
   )
 }

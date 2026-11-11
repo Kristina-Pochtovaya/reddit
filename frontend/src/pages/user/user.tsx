@@ -40,7 +40,7 @@ export function User({ classNames }: UserProps) {
       <div className={clsx(styles.actions, classNames?.actions)}>
         <Button
           classNames={{ base: styles.buttonBase, button: styles.button }}
-          onClick={() => console.log('Create Post')}
+          onClick={() => navigate('/create')}
         >
           <AddIcon className={styles.icon} />
           Create Post

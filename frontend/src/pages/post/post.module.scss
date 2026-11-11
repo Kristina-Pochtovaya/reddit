@@ -1,0 +1,13 @@
+.base {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.container {
+  padding: 30px 30px;
+
+  & > *:not(:last-child) {
+    margin-bottom: 25px;
+  }
+}

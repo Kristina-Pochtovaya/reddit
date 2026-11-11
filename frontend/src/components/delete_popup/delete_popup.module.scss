@@ -1,0 +1,72 @@
+@use '../../styles/colors';
+@use '../../styles/dimensions';
+
+.popup {
+  width: 300px;
+  min-height: 200px;
+  background-color: colors.$background_primary;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  & > *:not(:last-child) {
+    margin-bottom: 30px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  & > *:not(:last-child) {
+    margin-bottom: 8px;
+  }
+}
+
+.icon {
+  color: colors.$delete;
+}
+
+.comment {
+  color: colors.$text_secondary;
+}
+
+.clearButtonWrapper {
+  align-self: flex-end;
+}
+
+.clearButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+
+  & > *:not(:last-child) {
+    margin-right: 5px;
+  }
+}
+
+.actionButtonBase {
+  height: dimensions.$header-height;
+}
+
+.actionButton {
+  border-radius: 9999px;
+  padding: 0 20px;
+  height: 100%;
+
+  &__remove {
+    background-color: colors.$delete;
+    color: colors.$text_primary;
+  }
+}

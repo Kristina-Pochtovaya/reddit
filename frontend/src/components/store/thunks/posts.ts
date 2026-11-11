@@ -23,4 +23,19 @@ export const getPosts = createAsyncThunk('posts', async (params: Params) => {
   )
 })
 
+export const getPost = createAsyncThunk('post', async (id: string) => {
+  // *TO-DO uncomment when backend will be implemented
+  // const response = await api.get(`/post`, {
+  // })
+  // return response.data
+
+  const post = mockedPosts.find((post) => post.id.toLowerCase().includes(id))
+
+  if (!post) {
+    throw new Error('Post not found')
+  }
+
+  return post
+})
+
 export default api

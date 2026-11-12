@@ -35,6 +35,9 @@ export function User({ classNames }: UserProps) {
     dispatch(getPosts({ search: debouncedSearch }))
   }, [dispatch, debouncedSearch])
 
+  if (!user) {
+    return
+  }
   return (
     <div className={clsx(styles.base, classNames?.base)}>
       <div className={clsx(styles.actions, classNames?.actions)}>
@@ -47,7 +50,7 @@ export function User({ classNames }: UserProps) {
         </Button>
         <Button
           classNames={{ base: styles.buttonBase, button: styles.button }}
-          onClick={() => navigate('/about')}
+          onClick={() => navigate(`/about/${user.id}`)}
         >
           Edit Profile
         </Button>

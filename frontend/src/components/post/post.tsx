@@ -59,7 +59,7 @@ export function Post({
               classNames={{ base: styles.buttonBase, button: styles.button }}
               onClick={() => {
                 dispatch(getPost(id))
-                navigate('/edit')
+                navigate(`/posts/${id}`)
               }}
             >
               Edit

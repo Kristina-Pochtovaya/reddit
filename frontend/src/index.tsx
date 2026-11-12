@@ -38,7 +38,7 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route
-            path="/about"
+            path="/about/:id"
             element={
               <>
                 <Header searchEnabled={false} />
@@ -49,7 +49,7 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route
-            path="/edit"
+            path="/posts/:id"
             element={
               <>
                 <Header searchEnabled={false} />

@@ -56,7 +56,7 @@ export function Header({ searchEnabled = true, classNames }: HeaderProps) {
                 onClick={() => {
                   dispatch(setAuthed(false))
                   dispatch(clearCurrentUser())
-                  navigate('/posts')
+                  navigate('/posts', { replace: true })
                 }}
               >
                 Log Out

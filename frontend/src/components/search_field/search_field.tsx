@@ -6,7 +6,7 @@ import ClearIcon from '@mui/icons-material/Clear'
 import { Input } from '../common/input/input'
 import { Button } from '../common/button/button'
 import { useLocation, useSearchParams } from 'react-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { selectAuthed } from '../store/auth_slice'
 import { selectUser } from '../store/user_slice'
@@ -27,15 +27,6 @@ export function SearchField({ enabled = true, classNames }: SearchFieldProps) {
   const authed = useSelector(selectAuthed)
   const location = useLocation()
   const user = useSelector(selectUser)
-
-  useEffect(() => {
-    if (!searchValue.trim()) {
-      setSearchParams((params) => {
-        params.delete('search')
-        return params
-      })
-    }
-  }, [searchValue, setSearchParams])
 
   if (!enabled) {
     return

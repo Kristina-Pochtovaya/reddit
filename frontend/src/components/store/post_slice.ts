@@ -37,11 +37,11 @@ export const postsSlice = createSlice({
 
       const { title, data } = action.payload.inputValues
 
-      if (title !== undefined) {
+      if (title) {
         post.title = title
       }
 
-      if (data !== undefined) {
+      if (data) {
         post.content.data = data
       }
 

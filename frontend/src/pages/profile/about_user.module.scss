@@ -114,8 +114,10 @@
   height: 100%;
   padding: 0 20px;
   border-radius: 9999px;
+}
 
-  .footer {
+.footer {
+  .actionButton {
     &__save {
       background-color: colors.$primary;
       color: colors.$text_primary;

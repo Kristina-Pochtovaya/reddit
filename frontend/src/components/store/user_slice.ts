@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from './store'
 import { users } from '../../mock/mocked_user'
-import type { User } from '../../types/user'
+import type { AboutUserValues, User } from '../../types/user'
 import { getUsers } from './thunks/user'
 
 type UserState = {
@@ -22,9 +22,31 @@ export const usersSlice = createSlice({
   name: 'users',
   initialState,
   reducers: {
-    edit: (state, action: PayloadAction<User>) => {
-      console.log('edit')
-      return { ...state, data: action.payload }
+    edit: (state, action: PayloadAction<Partial<AboutUserValues>>) => {
+      const user = state.users.find((user) => user.id === action.payload.id)
+
+      if (!user) {
+        return
+      }
+
+      const { password, username, avatar } = action.payload
+
+      user.about = action.payload.about
+      user.email = action.payload.email
+
+      if (password) {
+        user.password = password
+      }
+
+      if (username) {
+        user.name = username
+      }
+
+      if (avatar) {
+        user.avatar = avatar
+      }
+
+      state.currentUser = user
     },
     setCurrentUser: (state, action: PayloadAction<User>) => {
       state.currentUser = action.payload

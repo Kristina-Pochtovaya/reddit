@@ -1,25 +1,19 @@
 import { Image } from '../../components/common/image/image'
 import styles from './about_user.module.scss'
 import avatar_default from '../../assets/avatar_default.png'
-import { useSelector } from 'react-redux'
-import { selectUser } from '../../components/store/user_slice'
+import { useDispatch, useSelector } from 'react-redux'
+import { edit, selectUser } from '../../components/store/user_slice'
 import { Button } from '../../components/common/button/button'
 import { Input } from '../../components/common/input/input'
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
+import type { AboutUserValues } from '../../types/user'
 
 const ABOUT_MAX_LENGTH = 1000
 
-type AboutUserValues = {
-  username: string
-  password: string
-  repeatPassword: string
-  email: string
-  about: string
-}
-
 export function AboutUser() {
   const user = useSelector(selectUser)
+  const dispatch = useDispatch()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [, setAvatarFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -50,17 +44,27 @@ export function AboutUser() {
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
+    if (!user) {
+      return
+    }
+
     const { name, value } = event.target
 
     setInputvalues((prev) => ({
       ...prev,
       [name]: value,
+      id: user.id,
+      avatar: user.avatar,
     }))
 
     setUpdated(true)
   }
 
   function handleSave() {
+    if (!user) {
+      return
+    }
+
     const newErrors: Record<string, string> = {}
 
     if (
@@ -100,6 +104,11 @@ export function AboutUser() {
     if (Object.keys(newErrors).length > 0) {
       return
     }
+
+    setUpdated(false)
+    // setAvatarFile(null)
+    // setPreview(null)
+    dispatch(edit(user))
   }
 
   if (!user) {

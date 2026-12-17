@@ -13,7 +13,6 @@ import content_default from '../../assets/content_default.png'
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
 import { add, edit, selectPost } from '../store/post_slice'
 import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate } from 'react-router'
 
 const CONTENT_MAX_LENGTH = 1000
 

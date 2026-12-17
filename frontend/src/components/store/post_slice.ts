@@ -83,4 +83,6 @@ export const postsSlice = createSlice({
 export const { add, remove, edit } = postsSlice.actions
 export const selectPosts = (state: RootState) => state.post.data
 export const selectPost = (state: RootState) => state.post.currentPost
+export const selectPostsLoading = (state: RootState) => state.post.loading
+export const selectPostsError = (state: RootState) => state.post.error
 export default postsSlice.reducer

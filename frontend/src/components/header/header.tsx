@@ -38,7 +38,7 @@ export function Header({ searchEnabled = true, classNames }: HeaderProps) {
                 classNames={{
                   button: styles.user,
                 }}
-                onClick={() => navigate('/user')}
+                onClick={() => navigate(`/user/${user.id}`)}
               >
                 <Image
                   src={user.avatar}

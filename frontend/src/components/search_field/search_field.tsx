@@ -35,26 +35,32 @@ export function SearchField({ enabled = true, classNames }: SearchFieldProps) {
   function handleOnChange(event: React.ChangeEvent<HTMLInputElement>) {
     const value = event.target.value
 
-    setSearchParams((params) => {
-      setSearchValue(value)
-      if (value.trim()) {
-        params.set('search', value.trim().toLowerCase())
-      } else {
-        params.delete('search')
-      }
+    setSearchParams(
+      (params) => {
+        setSearchValue(value)
+        if (value.trim()) {
+          params.set('search', value.trim().toLowerCase())
+        } else {
+          params.delete('search')
+        }
 
-      return params
-    })
+        return params
+      },
+      { replace: true },
+    )
   }
 
   function handleOnClick() {
     setSearchValue('')
 
-    setSearchParams((params) => {
-      params.delete('search')
+    setSearchParams(
+      (params) => {
+        params.delete('search')
 
-      return params
-    })
+        return params
+      },
+      { replace: true },
+    )
   }
 
   return (

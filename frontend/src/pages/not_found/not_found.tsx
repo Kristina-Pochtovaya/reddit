@@ -20,7 +20,7 @@ export function NotFound() {
       <h2>Page Not Found</h2>
 
       <Button
-        onClick={() => navigate('/posts', { replace: true })}
+        onClick={() => navigate('/posts')}
         classNames={{
           base: styles.buttonWrapper,
           button: styles.buttonContent,

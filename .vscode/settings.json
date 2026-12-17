@@ -23,5 +23,7 @@
   "prettier.singleAttributePerLine": false,
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  } // Убрать точку с запятой
+  }, // Убрать точку с запятой
+
+  "eslint.workingDirectories": ["./frontend", "./backend"]
 }

@@ -16,6 +16,7 @@ import { loginUser } from '../../components/store/thunks/user'
 import { useAppDispatch } from '../../components/store/store'
 import type { Credentials } from '../../types/auth'
 import { useNavigate } from 'react-router'
+import { selectUser } from '../../components/store/user_slice'
 
 export type InputValuesType = {
   name: string
@@ -24,6 +25,7 @@ export type InputValuesType = {
 }
 
 export function Auth() {
+  const user = useSelector(selectUser)
   const googleButtonRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -73,10 +75,10 @@ export function Auth() {
   }
 
   useEffect(() => {
-    if (authed) {
-      navigate('/user')
+    if (authed && user) {
+      navigate(`/user/${user.id}`)
     }
-  }, [authed, navigate])
+  }, [authed, navigate, user])
 
   return (
     <div className={styles.base}>

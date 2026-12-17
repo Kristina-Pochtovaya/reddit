@@ -1,6 +1,5 @@
 import { Header } from './components/header/header'
 import styles from './index.module.scss'
-
 import { Posts } from './pages/posts/posts'
 import { Navigate, Route, Routes } from 'react-router'
 import { NotFound } from './pages/not_found/not_found'
@@ -60,7 +59,7 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route
-            path="/user"
+            path="/user/:id"
             element={
               <>
                 <Header />

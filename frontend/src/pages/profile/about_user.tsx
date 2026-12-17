@@ -78,7 +78,7 @@ export function AboutUser() {
       newErrors.password = 'Minimum 8 characters'
     }
 
-    if (inputValues.password && inputValues.password.length > 8) {
+    if (inputValues.password && inputValues.password.length > 64) {
       newErrors.password = 'Password is too long'
     }
 
